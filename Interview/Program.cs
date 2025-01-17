@@ -1,5 +1,4 @@
-﻿using Interview.Services;
-using Interview.Workers;
+﻿using Interview.Workers;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
