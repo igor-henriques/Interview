@@ -7,15 +7,17 @@
 using Microsoft.EntityFrameworkCore;
 using Scability.Data;
 using Scability.Models;
+using Scalability.Endpoints;
+using Scalability.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-
-
+builder.Services.AddScoped<ITicketService, TicketService>();
+builder.Services.AddMemoryCache();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer("YourConnectionStringHere"));
+    options.UseInMemoryDatabase("MemoryDB"));
 
 var app = builder.Build();
 
@@ -26,48 +28,23 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.ConfigureTicketEndpoints();
 
-// Informations
-// 1. Performance does not matter initially
-// 2. The database cannot be changed
-app.MapGet("/api/ticket-number", async (AppDbContext context) =>
-{    
-    var highestTicketNumber = await context.Tickets.MaxAsync(x => x.Number);
-
-    var newTicket = new Ticket
-    {
-        Number = highestTicketNumber + 1
-    };
-
-    context.Tickets.Add(newTicket);
-    await context.SaveChangesAsync();
-
-    return Results.Ok(newTicket.Number);
-});
-
-app.MapGet("/api/all-ticket-numbers", async () =>
-{
-    int clientSlaMilliseconds = 250;
-    
-    var results = await FetchAllTicketNumbers();    
-
-    return Results.Ok(results);
-});
-static async Task<IEnumerable<Ticket>> FetchAllTicketNumbers()
-{
-    await Task.Delay(TimeSpan.FromMilliseconds(Random.Shared.Next(100, 2_500)));     
-    var generatedTickets = Enumerable.Range(0, 10_000).Select(i => new Ticket
-    {
-        Id = i,
-        Number = i + 1
-    });
-
-    /*
-        Imagine a cache operation here that cannot be canceled after the request gets canceled
-        _cacheService.Add(generatedTickets)    
-    */
-
-    return generatedTickets;
-}
+await SeedDatabaseAsync(app);
 
 app.Run();
+
+static async Task SeedDatabaseAsync(WebApplication app)
+{
+    var scope = app.Services.CreateScope();
+    var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    
+    IEnumerable<Ticket> generatedTickets = Enumerable.Range(0, 100_000).Select(i => new Ticket
+    {
+        Number = i + 1
+    });
+    
+    dbContext.Tickets.AddRange(generatedTickets);
+    
+    await dbContext.SaveChangesAsync();
+}
