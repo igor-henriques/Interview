@@ -37,8 +37,8 @@ public sealed class TicketService : ITicketService
     {
         int clientSlaMilliseconds = 250;
 
-        IEnumerable<Ticket> results = await FetchAllTicketsWithCacheLookup(cancellationToken);
-        return results.Select(r => r.Number);
+        IEnumerable<Ticket> tickets = await FetchAllTicketsWithCacheLookup(cancellationToken);
+        return tickets.Select(ticket => ticket.Number);
     }
 
     private async Task<IEnumerable<Ticket>> FetchAllTicketsWithCacheLookup(CancellationToken cancellationToken = default)
