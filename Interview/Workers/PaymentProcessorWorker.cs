@@ -1,5 +1,4 @@
 ﻿using Interview.Models;
-using Interview.Services;
 using Microsoft.Extensions.Hosting;
 
 namespace Interview.Workers;
@@ -18,6 +17,6 @@ public sealed class PaymentProcessorWorker : BackgroundService
 
     private static PaymentOrder GeneratePaymentOrder()
     {
-        return new PaymentOrder(PaymentType.CreditCard, 100, "12345678901234567");       
+        return new PaymentOrder(PaymentType.CreditCard, 100, "12345678901234567");
     }
 }

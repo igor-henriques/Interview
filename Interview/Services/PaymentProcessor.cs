@@ -1,7 +1,7 @@
 ﻿using Interview.Models;
 
 public sealed class PaymentProcessor
-{    
+{
     public void ProcessPayment(PaymentOrder paymentOrder)
     {
         if (paymentOrder.Type == PaymentType.CreditCard)
