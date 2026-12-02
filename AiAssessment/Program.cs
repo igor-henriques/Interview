@@ -7,9 +7,9 @@ CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 
 var orders = new[]
 {
-    new Order(1001, 100.00m, 3, new DateOnly(2026, 1, 10)),
-    new Order(1002, 250.00m, 4, new DateOnly(2026, 1, 15)),
-    new Order(1003, 99.99m, 2, new DateOnly(2026, 2, 10)),
+    new Order(Id: 1001, Total: 100.00m, InstallmentCount: 3, FirstDueDate: new DateOnly(2026, 1, 10)),
+    new Order(Id: 1002, Total: 250.00m, InstallmentCount: 4, FirstDueDate: new DateOnly(2026, 1, 15)),
+    new Order(Id: 1003, Total: 99.99m, InstallmentCount: 2, FirstDueDate: new DateOnly(2026, 2, 10)),
 };
 
 var planner = new InstallmentPlanner();
