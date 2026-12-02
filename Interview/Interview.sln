@@ -1,9 +1,9 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.5.002.0
+# Visual Studio Version 18
+VisualStudioVersion = 18.11.12402.416 oobstable
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Interview", "Interview.csproj", "{9091AD97-0BBE-4DE7-B84D-A3B34F4F2B5C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AiAssessment", "..\AiAssessment\AiAssessment.csproj", "{BDD3591A-16E9-3907-2C76-FA43E56B17CA}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -11,10 +11,10 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{9091AD97-0BBE-4DE7-B84D-A3B34F4F2B5C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{9091AD97-0BBE-4DE7-B84D-A3B34F4F2B5C}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{9091AD97-0BBE-4DE7-B84D-A3B34F4F2B5C}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{9091AD97-0BBE-4DE7-B84D-A3B34F4F2B5C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BDD3591A-16E9-3907-2C76-FA43E56B17CA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BDD3591A-16E9-3907-2C76-FA43E56B17CA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BDD3591A-16E9-3907-2C76-FA43E56B17CA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BDD3591A-16E9-3907-2C76-FA43E56B17CA}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
